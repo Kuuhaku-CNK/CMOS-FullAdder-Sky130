@@ -1,0 +1,98 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/FA_TG_1bit.sch
+**.subckt FA_TG_1bit Sum Cout
+*.opin Sum
+*.opin Cout
+XPmos_inv_1 net1 B VDD VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_inv_1 net1 B 0 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_4 net2 B A VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_1 net2 net1 A 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_2 net2 A B VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_2 net2 A net1 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_inv_2 net3 net2 VDD VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_inv_2 net3 net2 0 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_3 Sum net2 Cin VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_3 Sum net3 Cin 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_1 Sum Cin net2 VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_4 Sum Cin net3 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+C2 Sum 0 10f
+XNmos_1 Cout net2 Cin 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_1 Cout net4 Cin VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_2 Cout net4 A 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_2 Cout net2 A VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNMOS net4 net2 0 0 sky130_fd_pr__nfet_01v8 L={l} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPMOS net4 net2 VDD VDD sky130_fd_pr__pfet_01v8 L={l} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+C1 Cout 0 10f
+V1 VDD 0 1.8
+V2 B 0 PULSE({b0} {b1} 10n 100p 100p 20n 40n)
+V3 A 0 PULSE({a0} {a1} 10n 100p 100p 20n 40n)
+V4 Cin 0 PULSE({a0} {a1} 10n 100p 100p 20n 40n)
+**** begin user architecture code
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.param wp = 1.0u
+.param wn = 0.5u
+.param l  = 0.15u
+.control
+echo "wp_um wn_um l_um tpd_sum_ps tpd_cout_ps p_avg_uW pdp_sum_fJ" > /foss/designs/simulations/wl_sweep_results.txt
+foreach wp_sweep 0.65 0.84 1.0 1.26 1.68
+  foreach wn_sweep 0.42 0.55 0.65 0.84 1.0
+    alterparam wp = {$wp_sweep}u
+    alterparam wn = {$wn_sweep}u
+    alterparam l  = 0.15u
+    reset
+    tran 10p 80n
+    meas tran t_sum_r TRIG v(A) VAL=0.9 RISE=1 TARG v(Sum) VAL=0.9 RISE=1
+    meas tran t_sum_f TRIG v(A) VAL=0.9 FALL=1 TARG v(Sum) VAL=0.9 FALL=1
+    meas tran t_cout_r TRIG v(A) VAL=0.9 RISE=1 TARG v(Cout) VAL=0.9 RISE=1
+    meas tran t_cout_f TRIG v(A) VAL=0.9 FALL=1 TARG v(Cout) VAL=0.9 FALL=1
+    let tpd_sum  = 0.5 * (abs(t_sum_r) + abs(t_sum_f)) * 1e12
+    let tpd_cout = 0.5 * (abs(t_cout_r) + abs(t_cout_f)) * 1e12
+    meas tran i_avg AVG i(V1) FROM=5n TO=75n
+    let p_avg = abs(i_avg) * 1.8 * 1e6
+    let pdp_sum = p_avg * tpd_sum * 1e-3
+    echo "$&wp_sweep $&wn_sweep 0.15 $&tpd_sum $&tpd_cout $&p_avg $&pdp_sum" >> /foss/designs/simulations/wl_sweep_results.txt
+  end
+end
+cat /foss/designs/simulations/wl_sweep_results.txt
+.endc
+
+**** end user architecture code
+**.ends
+.GLOBAL VDD
+.end

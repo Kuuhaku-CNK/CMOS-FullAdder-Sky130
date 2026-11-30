@@ -1,0 +1,37 @@
+* Full Adder 18T DC Sweep
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.param WP=10.0
+.param WN=2.0
+
+.include fa_sweep.spice
+
+.temp 27
+
+VPOWER VDD 0 1.8
+
+VA A 0 0
+VB B 0 0
+VC Cin 0 1.8
+
+XFA B A Sum Cin Cout Full_adder_1bit
+
+CLSUM Sum 0 10f
+CLCOUT Cout 0 10f
+
+.control
+
+dc VA 0 1.8 0.001
+
+meas dc sum_mid FIND v(Sum) AT=0.9
+meas dc cout_mid FIND v(Cout) AT=0.9
+
+meas dc vin_sum FIND v(A) WHEN v(Sum)=0.9 CROSS=1
+meas dc vin_cout FIND v(A) WHEN v(Cout)=0.9 CROSS=1
+
+write dc_ratio_5.raw
+
+quit
+.endc
+.end

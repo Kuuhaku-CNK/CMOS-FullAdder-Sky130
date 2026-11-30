@@ -1,0 +1,107 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/tb_Full_adder_1bit.sch
+**.subckt tb_Full_adder_1bit Sum Cout
+*.opin Sum
+*.opin Cout
+x1 B A Sum Cin Cout Full_adder_1bit
+V VDD 0 1.8
+V_B B 0 PULSE(0 1.8 10n 100p 100p 9.9n 20n)
+V_A A 0 PULSE(0 1.8 20n 100p 100p 19.9n 40n)
+V_Cin Cin 0 PULSE(0 1.8 40n 100p 100p 39.9n 80n)
+C1 Cout 0 10f
+C2 Sum 0 10f
+**.ends
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/Full_adder_1bit.sym # of pins=5
+** sym_path: /foss/designs/fa_tg_1bit/xschem/Full_adder_1bit.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/Full_adder_1bit.sch
+.subckt Full_adder_1bit B A Sum Cin Cout
+*.ipin B
+*.ipin A
+*.ipin Cin
+*.opin Sum
+*.opin Cout
+x1 A B P xor2_design_khaosat
+x2 P Cin Sum xor2_design_khaosat
+x3 Cin Cout P B mux_2to1_design
+.ends
+
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/xor2_design_khaosat.sym # of pins=3
+** sym_path: /foss/designs/fa_tg_1bit/xschem/xor2_design_khaosat.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/xor2_design_khaosat.sch
+.subckt xor2_design_khaosat B A Y
+*.opin Y
+*.ipin B
+*.ipin A
+XMPmos_inv_1 net1 B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0
++ sb=0 sd=0 mult=1
+XMNmos_inv_1 net1 B 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_xor_1 Y B A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+XMNmos_xor_1 Y net1 A 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_xor_2 Y A B VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+XMNmos_xor_2 Y A net1 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/mux_2to1_design.sym # of pins=4
+** sym_path: /foss/designs/fa_tg_1bit/xschem/mux_2to1_design.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/mux_2to1_design.sch
+.subckt mux_2to1_design Int_1 Y S Int_0
+*.ipin Int_1
+*.ipin Int_0
+*.opin Y
+*.ipin S
+XMNmos_1 Y S Int_1 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_1 Y net1 Int_1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+XMNmos_2 Y net1 Int_0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_2 Y S Int_0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+x1 net1 S inveter_design
+.ends
+
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/inveter_design.sym # of pins=2
+** sym_path: /foss/designs/fa_tg_1bit/xschem/inveter_design.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/inveter_design.sch
+.subckt inveter_design Out In
+*.ipin In
+*.opin Out
+XMNMOS Out In 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPMOS Out In VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+.GLOBAL VDD
+**** begin user architecture code
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.temp 27
+
+.control
+tran 0.005n 80n
+
+meas tran iavg AVG i(V) FROM=0n TO=80n
+
+let i_abs = abs(iavg)
+let pavg_uw = 1.8 * i_abs * 1e6
+
+echo --- KET QUA FULL ADDER 1-BIT ---
+print pavg_uw
+
+write Full_adder_1bit.raw
+
+plot v(Cin)+8 v(A)+6 v(B)+4 v(Sum)+2 v(Cout)
+
+.endc
+
+**** end user architecture code
+.end

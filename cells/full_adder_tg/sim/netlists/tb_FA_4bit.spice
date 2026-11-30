@@ -1,0 +1,156 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/tb_FA_4bit.sch
+**.subckt tb_FA_4bit Sum_3 Cout Sum_2 Sum_1 Sum_0
+*.opin Sum_3
+*.opin Cout
+*.opin Sum_2
+*.opin Sum_1
+*.opin Sum_0
+x1 VDD 0 Sum_0 Cin C1 Full_adder_1bit
+x2 VDD 0 Sum_1 C1 C2 Full_adder_1bit
+x3 VDD 0 Sum_2 C2 C3 Full_adder_1bit
+x4 VDD 0 Sum_3 C3 Cout Full_adder_1bit
+V1 VDD 0 1.8
+V2 Cin 0 PULSE(0 1.8 5n 100p 100p 20n 40n)
+C1 Sum_0 0 10f
+C2 Sum_1 0 10f
+C3 Sum_2 0 10f
+C4 Sum_3 0 10f
+C5 Cout 0 10f
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.temp 27
+
+.control
+save all
+tran 5p 40n 0 5p
+
+* FA0: Cin to C1
+
+meas tran r1 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c1) VAL=0.9 RISE=LAST
+meas tran f1 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c1) VAL=0.9 FALL=LAST
+
+* FA1: C1 to C2
+
+meas tran r2 TRIG v(c1) VAL=0.9 RISE=1 TARG v(c2) VAL=0.9 RISE=LAST
+meas tran f2 TRIG v(c1) VAL=0.9 FALL=1 TARG v(c2) VAL=0.9 FALL=LAST
+
+* FA2: C2 to C3
+
+meas tran r3 TRIG v(c2) VAL=0.9 RISE=1 TARG v(c3) VAL=0.9 RISE=LAST
+meas tran f3 TRIG v(c2) VAL=0.9 FALL=1 TARG v(c3) VAL=0.9 FALL=LAST
+
+* FA3: C3 to Cout
+
+meas tran r4 TRIG v(c3) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 RISE=LAST
+meas tran f4 TRIG v(c3) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 FALL=LAST
+
+* Total critical carry path
+
+meas tran rt TRIG v(cin) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 RISE=LAST
+meas tran ft TRIG v(cin) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 FALL=LAST
+
+* Calculate average delay in ps
+
+let avg1 = (r1+f1)*1e12/2
+let avg2 = (r2+f2)*1e12/2
+let avg3 = (r3+f3)*1e12/2
+let avg4 = (r4+f4)*1e12/2
+
+let rise_ps = rt*1e12
+let fall_ps = ft*1e12
+let avg_total = (rt+ft)*1e12/2
+let worst_total = (rt+ft+abs(rt-ft))*1e12/2
+
+echo --- RCA 4-BIT PRE-LAYOUT ---
+
+print avg1 avg2 avg3 avg4
+print rise_ps fall_ps avg_total worst_total
+
+echo FA0_AVG_ps FA1_AVG_ps FA2_AVG_ps FA3_AVG_ps TOTAL_PLH_ps TOTAL_PHL_ps TOTAL_AVG_ps TOTAL_WORST_ps > /foss/designs/FA_postlayout_v2/RCA_pre_full_delay.txt
+
+echo $&avg1 $&avg2 $&avg3 $&avg4 $&rise_ps $&fall_ps $&avg_total $&worst_total >> /foss/designs/FA_postlayout_v2/RCA_pre_full_delay.txt
+
+write /foss/designs/FA_postlayout_v2/RCA_pre.raw
+
+plot v(cin)+8 v(c1)+6 v(c2)+4 v(c3)+2 v(cout) title "RCA 4-bit Pre-layout"
+
+plot v(cin) v(cout) xlimit 4.8n 7n title "Critical Carry Path Rising"
+
+plot v(cin) v(cout) xlimit 24.8n 27n title "Critical Carry Path Falling"
+
+.endc
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/Full_adder_1bit.sym # of pins=5
+** sym_path: /foss/designs/fa_tg_1bit/xschem/Full_adder_1bit.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/Full_adder_1bit.sch
+.subckt Full_adder_1bit B A Sum Cin Cout
+*.ipin B
+*.ipin A
+*.ipin Cin
+*.opin Sum
+*.opin Cout
+x1 A B P xor2_design_khaosat
+x2 P Cin Sum xor2_design_khaosat
+x3 Cin Cout P B mux_2to1_design
+.ends
+
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/xor2_design_khaosat.sym # of pins=3
+** sym_path: /foss/designs/fa_tg_1bit/xschem/xor2_design_khaosat.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/xor2_design_khaosat.sch
+.subckt xor2_design_khaosat B A Y
+*.opin Y
+*.ipin B
+*.ipin A
+XMPmos_inv_1 net1 B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0
++ sb=0 sd=0 mult=1
+XMNmos_inv_1 net1 B 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_xor_1 Y B A VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+XMNmos_xor_1 Y net1 A 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_xor_2 Y A B VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+XMNmos_xor_2 Y A net1 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/mux_2to1_design.sym # of pins=4
+** sym_path: /foss/designs/fa_tg_1bit/xschem/mux_2to1_design.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/mux_2to1_design.sch
+.subckt mux_2to1_design Int_1 Y S Int_0
+*.ipin Int_1
+*.ipin Int_0
+*.opin Y
+*.ipin S
+XMNmos_1 Y S Int_1 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_1 Y net1 Int_1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+XMNmos_2 Y net1 Int_0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPmos_2 Y S Int_0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0
++ sd=0 mult=1
+x1 net1 S inveter_design
+.ends
+
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/inveter_design.sym # of pins=2
+** sym_path: /foss/designs/fa_tg_1bit/xschem/inveter_design.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/inveter_design.sch
+.subckt inveter_design Out In
+*.ipin In
+*.opin Out
+XMNMOS Out In 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XMPMOS Out In VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0 sd=0
++ mult=1
+.ends
+
+.GLOBAL VDD
+.end

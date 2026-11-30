@@ -1,0 +1,77 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/TB_RCA_4bit_post.sch
+**.subckt TB_RCA_4bit_post Sum_3 Cout Sum_2 Sum_1 Sum_0
+*.opin Sum_3
+*.opin Cout
+*.opin Sum_2
+*.opin Sum_1
+*.opin Sum_0
+V1 VDD 0 1.8
+V2 Cin 0 PULSE(0 1.8 5n 100p 100p 20n 40n)
+C1 Sum_0 0 10f
+C2 Sum_1 0 10f
+C3 Sum_2 0 10f
+C4 Sum_3 0 10f
+C5 Cout 0 10f
+x1 VDD 0 Sum_0 Cin C1 FA_LPE
+x2 VDD 0 Sum_1 C1 C2 FA_LPE
+x3 VDD 0 Sum_2 C2 C3 FA_LPE
+x4 VDD 0 Sum_3 C3 Cout FA_LPE
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /foss/designs/FA_postlayout_v2/FA_LPE.spice
+.global VDD
+.temp 27
+.control
+save all
+tran 5p 40n 0 5p
+
+meas tran r1 TRIG v(cin) VAL=0.9 RISE=1 TARG v(c1) VAL=0.9 RISE=LAST
+meas tran f1 TRIG v(cin) VAL=0.9 FALL=1 TARG v(c1) VAL=0.9 FALL=LAST
+
+meas tran r2 TRIG v(c1) VAL=0.9 RISE=1 TARG v(c2) VAL=0.9 RISE=LAST
+meas tran f2 TRIG v(c1) VAL=0.9 FALL=1 TARG v(c2) VAL=0.9 FALL=LAST
+
+meas tran r3 TRIG v(c2) VAL=0.9 RISE=1 TARG v(c3) VAL=0.9 RISE=LAST
+meas tran f3 TRIG v(c2) VAL=0.9 FALL=1 TARG v(c3) VAL=0.9 FALL=LAST
+
+meas tran r4 TRIG v(c3) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 RISE=LAST
+meas tran f4 TRIG v(c3) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 FALL=LAST
+
+meas tran rt TRIG v(cin) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 RISE=LAST
+meas tran ft TRIG v(cin) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 FALL=LAST
+
+let avg1 = (r1+f1)*1e12/2
+let avg2 = (r2+f2)*1e12/2
+let avg3 = (r3+f3)*1e12/2
+let avg4 = (r4+f4)*1e12/2
+
+let rise_ps = rt*1e12
+let fall_ps = ft*1e12
+let avg_total = (rt+ft)*1e12/2
+let worst_total = (rt+ft+abs(rt-ft))*1e12/2
+
+echo --- RCA 4-BIT POST-LAYOUT ---
+
+print avg1 avg2 avg3 avg4
+print rise_ps fall_ps avg_total worst_total
+
+echo FA0_AVG_ps FA1_AVG_ps FA2_AVG_ps FA3_AVG_ps TOTAL_PLH_ps TOTAL_PHL_ps TOTAL_AVG_ps TOTAL_WORST_ps > /foss/designs/FA_postlayout_v2/RCA_post_full_delay.txt
+echo $&avg1 $&avg2 $&avg3 $&avg4 $&rise_ps $&fall_ps $&avg_total $&worst_total >> /foss/designs/FA_postlayout_v2/RCA_post_full_delay.txt
+
+write /foss/designs/FA_postlayout_v2/RCA_post.raw
+
+let Cin_input = v(cin)+8
+let Carry_1 = v(c1)+6
+let Carry_2 = v(c2)+4
+let Carry_3 = v(c3)+2
+let Cout_final = v(cout)
+
+plot Cin_input Carry_1 Carry_2 Carry_3 Cout_final title "RCA 4-bit Post-layout"
+plot v(cin) v(cout) xlimit 4.8n 7n title "Critical Carry Path Rising - Post"
+plot v(cin) v(cout) xlimit 24.8n 27n title "Critical Carry Path Falling - Post"
+
+.endc
+**** end user architecture code
+**.ends
+.GLOBAL VDD
+.end
