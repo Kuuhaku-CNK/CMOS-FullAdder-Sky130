@@ -1,0 +1,32 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/tb_inveter_part.sch
+**.subckt tb_inveter_part Y
+*.opin Y
+V1 VDD 0 1.8
+V2 vin 0 pulse(0 1.8 0 0.1n 0.1n 5n 10n)
+x1 Y vin inveter_design
+**** begin user architecture code
+
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.control
+tran 0.05n 20n
+write tb_inveter_part.raw v(vin) v(Y)
+.endc
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/inveter_design.sym # of pins=2
+** sym_path: /foss/designs/fa_tg_1bit/xschem/inveter_design.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/inveter_design.sch
+.subckt inveter_design Out In
+*.ipin In
+*.opin Out
+XNMOS Out In 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1.5 nf=1 ad=0.435 as=0.435 pd=3.58 ps=3.58 nrd=0.193333333333333
++ nrs=0.193333333333333 sa=0 sb=0 sd=0 mult=1
+XPMOS Out In VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=1
+.ends
+
+.GLOBAL VDD
+.end

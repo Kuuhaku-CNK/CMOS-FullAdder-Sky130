@@ -1,0 +1,4 @@
+.subckt inveter_design 0 In Out VDD
+MPMOS Out In VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=3 AS=1.185 AD=1.185 PS=6.79 PD=6.79
+MNMOS Out In 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1.5 AS=0.5925 AD=0.5925 PS=3.79 PD=3.79
+.ends inveter_design

@@ -1,0 +1,7 @@
+.include /foss/designs/FA_postlayout_v2/Full_adder_1bit_LPE_sim.spice
+
+.global VDD
+
+.subckt FA_LPE B A Sum Cin Cout
+XCORE 0 VDD A B Abar PbarX PbarM Cin Sum Cout P Full_adder_1bit
+.ends FA_LPE

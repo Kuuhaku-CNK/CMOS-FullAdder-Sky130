@@ -1,0 +1,37 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/tb_nand2_part.sch
+**.subckt tb_nand2_part Y
+*.opin Y
+V1 VDD 0 1.8
+V2 A 0 pulse(0 1.8 0 0.1n 0.1n 5n 10n)
+V3 B 0 pulse(0 1.8 0 0.1n 0.1n 10n 20n)
+x1 A Y B nand2_design
+**** begin user architecture code
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.control
+tran 0.05n 20n
+write tb_nand2.raw v(A) v(B) v(Y)
+.endc
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/fa_tg_1bit/xschem/nand2_design.sym # of pins=3
+** sym_path: /foss/designs/fa_tg_1bit/xschem/nand2_design.sym
+** sch_path: /foss/designs/fa_tg_1bit/xschem/nand2_design.sch
+.subckt nand2_design A Y B
+*.ipin A
+*.ipin B
+*.opin Y
+XPMOS_1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+XPMOS_2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+XNMOS_1 Y A net1 0 sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=1
+XNMOS_2 net1 B 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=1
+.ends
+
+.GLOBAL VDD
+.end

@@ -1,0 +1,28 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/TB_FA_postlayout.sch
+**.subckt TB_FA_postlayout
+VPOWER VDD 0 1.8
+VA A 0 PULSE(0 1.8 20n 100p 100p 19.9n 40n)
+VB B 0 PULSE(0 1.8 10n 100p 100p 9.9n 20n)
+VC Cin 0 PULSE(0 1.8 40n 100p 100p 39.9n 80n)
+C1 Sum 0 10f
+C2 Cout 0 10f
+**** begin user architecture code
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /foss/designs/FA_postlayout_v2/Full_adder_1bit_LPE_sim.spice
+
+XFA 0 VDD A B Abar PbarX PbarM Cin Sum Cout P Full_adder_1bit
+
+.temp 27
+
+.control
+save all
+tran 10p 80n 0 10p
+
+write /foss/designs/FA_postlayout_v2/fa_post_report.raw
+
+plot v(Cin)+8 v(A)+6 v(B)+4 v(Sum)+2 v(Cout) title "Full Adder 18T - Post-layout Simulation"
+
+.endc
+**** end user architecture code
+**.ends
+.end

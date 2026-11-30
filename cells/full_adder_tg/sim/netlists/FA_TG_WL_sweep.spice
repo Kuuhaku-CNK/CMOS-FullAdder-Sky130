@@ -1,0 +1,350 @@
+** sch_path: /foss/designs/fa_tg_1bit/xschem/FA_TG_WL_sweep.sch
+**.subckt FA_TG_WL_sweep Sum Cout
+*.opin Sum
+*.opin Cout
+XPmos_inv_1 net1 B VDD VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_inv_1 net1 B 0 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_4 net2 B A VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_1 net2 net1 A 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_2 net2 A B VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_2 net2 A net1 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_inv_2 net3 net2 VDD VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_inv_2 net3 net2 0 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_3 Sum net2 Cin VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_3 Sum net3 Cin 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_xor_1 Sum Cin net2 VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_xor_4 Sum Cin net3 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+C2 Sum 0 10f
+XNmos_1 Cout net2 Cin 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_1 Cout net4 Cin VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNmos_2 Cout net4 A 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPmos_2 Cout net2 A VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+XNMOS net4 net2 0 0 sky130_fd_pr__nfet_01v8 L={lch} W={wn} nf=1 ad='int((1 + 1)/2) * {wn} / 1 * 0.29' as='int((1 + 2)/2) * {wn} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wn} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wn} / 1 + 0.29)' nrd='0.29 / {wn} ' nrs='0.29 / {wn} ' sa=0 sb=0
++ sd=0 mult=1
+XPMOS net4 net2 VDD VDD sky130_fd_pr__pfet_01v8 L={lch} W={wp} nf=1 ad='int((1 + 1)/2) * {wp} / 1 * 0.29' as='int((1 + 2)/2) * {wp} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({wp} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({wp} / 1 + 0.29)' nrd='0.29 / {wp} ' nrs='0.29 / {wp} ' sa=0 sb=0
++ sd=0 mult=1
+C1 Cout 0 10f
+VPOWER VDD 0 1.8
+VB B 0 PULSE({blo} {bhi} 5n 100p 100p 20n 40n)
+VA A 0 PULSE({alo} {ahi} 5n 100p 100p 20n 40n)
+VC Cin 0 PULSE({clo} {chi} 5n 100p 100p 20n 40n)
+**** begin user architecture code
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.param wp=5 wn=2 lch=0.15
+.param alo=0 ahi=1.8
+.param blo=0 bhi=0
+.param clo=0 chi=0
+
+.temp 27
+
+.control
+
+echo Ratio SUM_AVG_ps SUM_WORST_ps COUT_AVG_ps COUT_WORST_ps ALL_AVG_ps ALL_WORST_ps > /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice.txt
+
+echo Ratio Input Fixed1 Fixed2 Sum_tPLH_ps Sum_tPHL_ps Cout_tPLH_ps Cout_tPHL_ps > /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice_detail.txt
+
+foreach ratio 2 2.25 2.5 2.75 3
+
+    setplot const
+
+    let wpval = $ratio*2
+    let sum_s = 0
+    let sum_co = 0
+    let worst_s = 0
+    let worst_co = 0
+
+    alterparam wp = $&wpval
+
+    foreach sel 1 2 3
+        foreach u 0 1.8
+            foreach v 0 1.8
+
+                if $sel = 1
+                    set pin = a
+                    alterparam alo = 0
+                    alterparam ahi = 1.8
+                    alterparam blo = $u
+                    alterparam bhi = $u
+                    alterparam clo = $v
+                    alterparam chi = $v
+                end
+
+                if $sel = 2
+                    set pin = b
+                    alterparam alo = $u
+                    alterparam ahi = $u
+                    alterparam blo = 0
+                    alterparam bhi = 1.8
+                    alterparam clo = $v
+                    alterparam chi = $v
+                end
+
+                if $sel = 3
+                    set pin = cin
+                    alterparam alo = $u
+                    alterparam ahi = $u
+                    alterparam blo = $v
+                    alterparam bhi = $v
+                    alterparam clo = 0
+                    alterparam chi = 1.8
+                end
+
+                reset
+                tran 5p 40n 0 5p
+
+                if $u = $v
+
+                    meas tran slh TRIG v($pin) VAL=0.9 RISE=1 TARG v(sum) VAL=0.9 TD=5n RISE=LAST
+
+                    meas tran shl TRIG v($pin) VAL=0.9 FALL=1 TARG v(sum) VAL=0.9 TD=25n FALL=LAST
+
+                else
+
+                    meas tran shl TRIG v($pin) VAL=0.9 RISE=1 TARG v(sum) VAL=0.9 TD=5n FALL=LAST
+
+                    meas tran slh TRIG v($pin) VAL=0.9 FALL=1 TARG v(sum) VAL=0.9 TD=25n RISE=LAST
+
+                end
+
+                let slh_ps = slh*1e12
+                let shl_ps = shl*1e12
+
+                set ds_lh = $&slh_ps
+                set ds_hl = $&shl_ps
+
+                set dc_lh = NA
+                set dc_hl = NA
+
+                if $u <> $v
+
+                    meas tran clh TRIG v($pin) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 TD=5n RISE=LAST
+
+                    meas tran chl TRIG v($pin) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 TD=25n FALL=LAST
+
+                    let clh_ps = clh*1e12
+                    let chl_ps = chl*1e12
+
+                    set dc_lh = $&clh_ps
+                    set dc_hl = $&chl_ps
+
+                end
+
+                echo $ratio $pin $u $v $ds_lh $ds_hl $dc_lh $dc_hl >> /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice_detail.txt
+
+                setplot const
+
+                let sum_s = sum_s+$ds_lh+$ds_hl
+
+                let worst_s = (worst_s+$ds_lh+abs(worst_s-$ds_lh))/2
+
+                let worst_s = (worst_s+$ds_hl+abs(worst_s-$ds_hl))/2
+
+                if $u <> $v
+
+                    let sum_co = sum_co+$dc_lh+$dc_hl
+
+                    let worst_co = (worst_co+$dc_lh+abs(worst_co-$dc_lh))/2
+
+                    let worst_co = (worst_co+$dc_hl+abs(worst_co-$dc_hl))/2
+
+                end
+
+            end
+        end
+    end
+
+    let avg_s = sum_s/24
+    let avg_co = sum_co/12
+    let avg_all = (sum_s+sum_co)/36
+
+    let worst_all = (worst_s+worst_co+abs(worst_s-worst_co))/2
+
+    echo $ratio $&avg_s $&worst_s $&avg_co $&worst_co $&avg_all $&worst_all >> /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice.txt
+
+end
+
+echo --- HOAN THANH KHAO SAT Wp/Wn ---
+
+.endc
+
+".lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.param wp=5 wn=2 lch=0.15
+.param alo=0 ahi=1.8
+.param blo=0 bhi=0
+.param clo=0 chi=0
+
+.temp 27
+
+.control
+
+echo Ratio SUM_AVG_ps SUM_WORST_ps COUT_AVG_ps COUT_WORST_ps ALL_AVG_ps ALL_WORST_ps > /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice.txt
+
+echo Ratio Input Fixed1 Fixed2 Sum_tPLH_ps Sum_tPHL_ps Cout_tPLH_ps Cout_tPHL_ps > /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice_detail.txt
+
+foreach ratio 2 2.25 2.5 2.75 3
+
+    setplot const
+
+    let wpval = $ratio * 2
+    let sum_s = 0
+    let sum_co = 0
+    let worst_s = 0
+    let worst_co = 0
+
+    alterparam wp = $&wpval
+
+    foreach sel 1 2 3
+        foreach u 0 1.8
+            foreach v 0 1.8
+
+                if $sel = 1
+                    set pin = a
+
+                    alterparam alo = 0
+                    alterparam ahi = 1.8
+                    alterparam blo = $u
+                    alterparam bhi = $u
+                    alterparam clo = $v
+                    alterparam chi = $v
+                end
+
+                if $sel = 2
+                    set pin = b
+
+                    alterparam alo = $u
+                    alterparam ahi = $u
+                    alterparam blo = 0
+                    alterparam bhi = 1.8
+                    alterparam clo = $v
+                    alterparam chi = $v
+                end
+
+                if $sel = 3
+                    set pin = cin
+
+                    alterparam alo = $u
+                    alterparam ahi = $u
+                    alterparam blo = $v
+                    alterparam bhi = $v
+                    alterparam clo = 0
+                    alterparam chi = 1.8
+                end
+
+                reset
+                tran 5p 40n 0 5p
+
+                if $u = $v
+
+                    meas tran slh TRIG v($pin) VAL=0.9 RISE=1 TARG v(sum) VAL=0.9 TD=5n RISE=LAST
+
+                    meas tran shl TRIG v($pin) VAL=0.9 FALL=1 TARG v(sum) VAL=0.9 TD=25n FALL=LAST
+
+                else
+
+                    meas tran shl TRIG v($pin) VAL=0.9 RISE=1 TARG v(sum) VAL=0.9 TD=5n FALL=LAST
+
+                    meas tran slh TRIG v($pin) VAL=0.9 FALL=1 TARG v(sum) VAL=0.9 TD=25n RISE=LAST
+
+                end
+
+                let slh_ps = slh*1e12
+                let shl_ps = shl*1e12
+
+                set ds_lh = $&slh_ps
+                set ds_hl = $&shl_ps
+
+                set dc_lh = NA
+                set dc_hl = NA
+
+                if $u <> $v
+
+                    meas tran clh TRIG v($pin) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 TD=5n RISE=LAST
+
+                    meas tran chl TRIG v($pin) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 TD=25n FALL=LAST
+
+                    let clh_ps = clh*1e12
+                    let chl_ps = chl*1e12
+
+                    set dc_lh = $&clh_ps
+                    set dc_hl = $&chl_ps
+
+                end
+
+                echo $ratio $pin $u $v $ds_lh $ds_hl $dc_lh $dc_hl >> /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice_detail.txt
+
+                setplot const
+
+                let sum_s = sum_s+$ds_lh+$ds_hl
+
+                let worst_s = (worst_s+$ds_lh+abs(worst_s-$ds_lh))/2
+
+                let worst_s = (worst_s+$ds_hl+abs(worst_s-$ds_hl))/2
+
+                if $u <> $v
+
+                    let sum_co = sum_co+$dc_lh+$dc_hl
+
+                    let worst_co = (worst_co+$dc_lh+abs(worst_co-$dc_lh))/2
+
+                    let worst_co = (worst_co+$dc_hl+abs(worst_co-$dc_hl))/2
+
+                end
+
+            end
+        end
+    end
+
+    let avg_s = sum_s/24
+    let avg_co = sum_co/12
+    let avg_all = (sum_s+sum_co)/36
+
+    let worst_all = (worst_s+worst_co+abs(worst_s-worst_co))/2
+
+    echo $ratio $&avg_s $&worst_s $&avg_co $&worst_co $&avg_all $&worst_all >> /foss/designs/FA_postlayout_v2/WL_sweep/tpd_spice.txt
+
+end
+
+echo --- HOAN THANH KHAO SAT DELAY ---
+
+.endc"
+**** end user architecture code
+**.ends
+.GLOBAL VDD
+.end
